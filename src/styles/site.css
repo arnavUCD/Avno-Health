@@ -120,6 +120,11 @@ footer .word{font-weight:600;font-size:46.6vw;letter-spacing:-.075em;line-height
 .big small{margin-left:.09em;font-size:.42em;letter-spacing:-.05em;vertical-align:.62em;font-weight:400}
 .two .c{border-top:1px solid;padding-top:clamp(26px,3vw,52px);display:grid;gap:26px;align-content:start}
 @media(max-width:700px){.two{grid-template-columns:1fr}.big{font-size:47vw}}
+.dev{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px var(--gap)}
+.dev li{border-top:1px solid;padding-top:22px}.dev div{height:clamp(84px,8vw,128px);display:flex;align-items:center}.dev img{width:auto;max-width:92%;object-fit:contain;object-position:left}
+.dev h3{margin-bottom:6px}.dev .q{max-width:24em}
+@media(max-width:1100px){.dev{grid-template-columns:repeat(2,minmax(0,1fr))}.dev li:last-child{grid-column:1/-1}}
+@media(max-width:420px){.dev{column-gap:20px}}
 .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px var(--gap);align-items:end;margin-bottom:clamp(36px,5vw,80px)}
 .head>:first-child{grid-column:1/9}.head>:last-child:not(:first-child){grid-column:9/-1}
 @media(max-width:800px){.head>*{grid-column:1/-1!important}}

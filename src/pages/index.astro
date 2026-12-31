@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Closing from '../components/Closing.astro';
+import Devices from '../components/Devices.astro';
 import MiniReport from '../components/MiniReport.astro';
 import { SRC } from '../data/sources';
 ---
@@ -58,6 +59,8 @@ import { SRC } from '../data/sources';
     <p class="shut l" id="shut">Closed, it’s as thin as a pencil. <a class="t" href="/patch">See the patch</a></p>
     <nav class="stack" id="stack" aria-label="Layers of the patch"><button type="button" aria-label="Soft shell"></button><button type="button" aria-label="Coin battery"></button><button type="button" aria-label="Flexible circuit"></button><button type="button" aria-label="Insulating film"></button><button type="button" aria-label="Skin adhesive"></button><button type="button" aria-label="Two electrodes"></button></nav>
     </div></section>
+
+  <Devices />
 
   <section class="s" style="padding-bottom:0">
     <div class="head"><h2 class="l">From your chest to your doctor’s desk</h2><p class="lead">What happens to a heartbeat once the patch hears it.</p></div>

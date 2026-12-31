@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Closing from '../components/Closing.astro';
+import Devices from '../components/Devices.astro';
 import Phone from '../components/Phone.astro';
 ---
 <Base page="app" title="The app | Avno" description="Your heart rhythm in plain words: a live ring of heartbeats, what the model found, and the ECG behind every episode.">
@@ -8,6 +9,7 @@ import Phone from '../components/Phone.astro';
     <div class="apphero"><div><h1 class="xl">Your rhythm, in plain words</h1><p class="lead" style="margin-top:32px">Open it at 3 AM or in the waiting room. The ring shows your last minute, beat by beat. The line under it says what the model found.</p><p class="row" style="margin-top:30px"><a class="b" href="/follow">Follow our progress</a></p></div>
       <div class="phw"><Phone screen="live" /></div></div>
   </section>
+  <Devices />
   <section class="s k">
     <div class="head"><h2 class="l">How to read the ring</h2><p class="lead">It turns once a minute and draws one line per heartbeat. The longer the wait before a beat, the longer its line.</p></div>
     <div class="rings" id="modes">

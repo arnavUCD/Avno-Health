@@ -1,0 +1,16 @@
+---
+// Devices the app is being connected to. "h" is each logo's height, set so that they look the same size.
+// The logos are the makers' own artwork; Movesense's is its black version.
+const devices = [
+  { logo: 'apple.svg', w: 24, r: 24, h: 38, maker: 'Apple', name: 'Apple Watch', gives: 'The 30-second ECGs you take on your wrist.' },
+  { logo: 'google-health.webp', w: 892, r: 120, h: 25, maker: 'Google Health', name: 'Pixel Watch and Fitbit', gives: 'The ECGs you take, on models with the sensor.' },
+  { logo: 'withings.webp', w: 927, r: 120, h: 19, maker: 'Withings', name: 'ScanWatch', gives: 'The ECGs you take on the watch.' },
+  { logo: 'polar.svg', w: 122, r: 20, h: 22, maker: 'Polar', name: 'H10 chest strap', gives: 'A live ECG for as long as you wear it.' },
+  { logo: 'movesense.svg', w: 138, r: 17, h: 18, maker: 'Movesense', name: 'Movesense Medical', gives: 'A live ECG from a small sensor on the chest.' },
+];
+---
+<section class="s g">
+  <div class="head"><h2 class="l">The app isn’t only for our patch</h2><p class="lead">We’re connecting it to the watches, straps and ECG patches people already own, wherever the maker allows it.</p></div>
+  <ul class="dev">{devices.map((d) => <li class="up"><div><img src={`/a/logos/${d.logo}`} alt={d.maker} width={d.w} height={d.r} style={`height:${d.h}px`} loading="lazy" /></div><h3 class="sm">{d.name}</h3><p class="q">{d.gives}</p></li>)}</ul>
+  <p class="note" style="margin-top:44px">These connections are being built. The logos and product names belong to their owners, who haven’t endorsed Avno. Apple Watch is a trademark of Apple Inc., registered in the U.S. and other countries and regions.</p>
+</section>

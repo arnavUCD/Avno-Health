@@ -10,7 +10,7 @@ Built with [Astro](https://astro.build). Static pages, one small script, no fram
 ## Where things are
 - `src/pages/` one file per page, with its words in it
 - `src/data/sources.ts` every outside statistic's source, and how 47% and 79% are worked out
-- `src/components/` report, phone screens, dimensions, closing block
+- `src/components/` `Devices.astro` lists what the app connects to (logos in `public/a/logos/`); also report, phone screens, dimensions, closing block
 - `src/scripts/` `field.js` is the 365-line statistics sequence, `motion.js` the page-wide motion
 - `src/scripts/shot.js` is the patch opening: every camera stop and layer height is a row in a table. `film.js` ties it to scrolling and places the labels, `studio.js` draws the 3D model
 - `src/styles/` `site.css` is the design, `motion.css` the movement. Motion is off for people who ask their device for less.
