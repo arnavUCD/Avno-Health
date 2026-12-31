@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import Phone from '../components/Phone.astro';
+---
+<Base page="app" title="The app | Avno" description="Your heart rhythm in plain words: a live ring of heartbeats, what the model found, and the ECG behind every episode.">
+  <section class="s" style="padding-top:clamp(28px,4vw,64px)">
+    <div class="apphero"><div><h1 class="xl">Your rhythm, in plain words</h1><p class="lead" style="margin-top:32px">Open it at 3 AM or in the waiting room. The ring shows your last minute, beat by beat. The line under it says what the model found.</p><p class="row" style="margin-top:30px"><a class="b" href="/follow">Follow our progress</a></p></div>
+      <div class="phw"><Phone screen="live" /></div></div>
+  </section>
+  <section class="s k">
+    <div class="head"><h2 class="l">How to read the ring</h2><p class="lead">It turns once a minute and draws one line per heartbeat. The longer the wait before a beat, the longer its line.</p></div>
+    <div class="rings" id="modes">
+      <div class="rpick" role="group" aria-label="Choose a rhythm"><button type="button" data-m="steady" aria-pressed="true"><b class="m">Even</b><span>Steady rhythm</span></button><button type="button" data-m="afib" aria-pressed="false"><b class="m">Jagged</b><span>AFib</span></button><button type="button" data-m="pause" aria-pressed="false"><b class="m">A gap</b><span>Possible pause</span></button><button type="button" data-m="lost" aria-pressed="false"><b class="m">Nothing</b><span>Can’t read the signal</span></button></div>
+      <canvas class="ring" id="bigring" data-mode="steady" data-big="1" role="img" aria-label="Ring for the chosen rhythm"></canvas>
+      <p class="lead" id="ringsay" aria-live="polite">Every line is close to the same length. The heart is keeping time.</p></div>
+    <p class="note" style="margin-top:30px">Even and jagged rings are drawn from one real recording. The gap and the lost signal are illustrations.</p>
+  </section>
+  <section class="s">
+    <div class="head"><h2 class="l">Seven things it can tell you</h2><p class="lead">These are the app’s own words. None of them is a diagnosis.</p></div>
+    <ul class="ls ans"><li><h3 class="m">Sinus rhythm, no AF found</h3><p class="q">No AFib in the stretch it read. It doesn’t rule out other rhythm problems.</p></li><li><h3 class="m">Possible AFib</h3><p class="q">With a start time and the ECG, for a doctor to confirm.</p></li><li><h3 class="m">Possible pause</h3><p class="q">Three seconds or more between two beats.</p></li><li><h3 class="m">Frequent extra beats</h3><p class="q">At least six early beats a minute from the lower chambers. Most people have a few.</p></li><li><h3 class="m">Unusual rhythm</h3><p class="q">Something the model can’t name. Have a doctor look at the ECG.</p></li><li><h3 class="m">Can’t read the signal</h3><p class="q">Usually movement, or a patch that has come loose at one end.</p></li><li><h3 class="m">Not sure</h3><p class="q">Under 60% confident, it doesn’t pick a side.</p></li></ul>
+  </section>
+  <section class="s g">
+    <div class="head"><h2 class="l">Every episode, with its ECG</h2><p class="lead">So the conversation with your doctor starts from the recording.</p></div>
+    <div class="phones"><div class="up"><Phone screen="episode" /><h3 class="sm">The episode</h3><p class="q">Start, end, heart rate and the strip.</p></div><div class="up"><Phone screen="week" /><h3 class="sm">The week</h3><p class="q">The quiet days are on it too.</p></div><div class="up"><Phone screen="care" /><h3 class="sm">Your care team</h3><p class="q">You choose who sees your record, and you can take it back.</p></div></div>
+    <p class="note" style="margin-top:44px">App design with example data. Care team sharing is coming next.</p>
+  </section>
+  <Closing title="Three months is a long time to wonder" text="The app runs today. The patch that feeds it is next." href="/science" link="Read the science" />
+</Base>

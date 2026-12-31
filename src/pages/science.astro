@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import { SRC } from '../data/sources';
+---
+<Base page="science" title="Science | Avno" description="How Avno’s AI reads an ECG second by second, how it did on people it had never seen, and what it still gets wrong.">
+  <section class="s" style="padding-top:clamp(28px,4vw,64px)">
+    <h1 class="xl" style="max-width:9em">Watch it find AFib in a real minute</h1>
+    <div class="grid" style="margin-top:36px;row-gap:20px"><p class="lead" style="grid-column:1/8">Our model takes in 60 seconds of ECG and gives an answer for each one. This is a real person’s minute and the model’s real output. Play it, or drag across.</p></div>
+    <div class="lab" id="lab"><div class="read"><p class="big" id="pv">0<small>%</small></p><div><p class="m" id="pl">Steady rhythm</p><p class="q" id="pt">Second 12 of 60</p></div><button type="button" class="b" id="play">Play the minute</button></div>
+      <canvas id="labcv" role="img" aria-label="One minute of ECG, the spacing between beats, and the model’s AFib probability. All three change at second 30, when AFib begins."></canvas>
+      <input type="range" id="sec" min="0" max="59" value="12" aria-label="Second" /></div>
+    <p class="note" style="margin-top:26px">Model output for one person kept out of training, from the public CPSC 2021 set. AFib begins at second 30 in the expert’s label. One clear example, chosen to show how it works.</p>
+  </section>
+  <section class="s k">
+    <div class="head"><h2 class="l">Then we gave it 93 strangers</h2><p class="lead">Day-long hospital recordings from Japan. None of these people were in its training data.</p></div>
+    <div class="two"><div class="c"><p class="big"><span data-count="92">92</span><small>%</small></p><p class="m">of AFib time caught</p><div class="was"><i style="width:84%"></i><i class="n" style="width:92%"></i></div><p class="q">Our first model: 84%</p></div><div class="c"><p class="big"><span data-count="94">94</span><small>%</small></p><p class="m">of AFib calls were right</p><div class="was"><i style="width:70%"></i><i class="n" style="width:94%"></i></div><p class="q">Our first model: 70%</p></div></div>
+    <p class="note" style="margin-top:44px"><a href={SRC.shdb.href}>{SRC.shdb.name}</a>, 98 recordings from 93 people. Results are for our newest model.</p>
+  </section>
+  <section class="s">
+    <div class="head"><h2 class="l">How often does it cry wolf?</h2><div><p class="lead">We checked 39,162 more people, ten seconds each. Every line below is someone without AFib.</p><div class="seg" id="alarmseg" role="group" aria-label="Choose an age group" style="margin-top:24px"><button type="button" aria-pressed="true">All ages</button><button type="button" aria-pressed="false">75 and older</button></div></div></div>
+    <canvas id="alarms" role="img" aria-label="One thousand lines, one for each person without AFib. The heavy lines are false alarms."></canvas>
+    <div class="alarm"><p class="fact" id="alarmpc">0.9%</p><p class="lead" id="alarmsay" aria-live="polite">Across all ages, 9 in every 1,000 people without AFib got a false alarm.</p></div>
+    <div class="facts three3"><div><p class="fact"><span data-count="91">91</span>%</p><p>of women with AFib or flutter were found</p></div><div><p class="fact"><span data-count="89">89</span>%</p><p>of men with AFib or flutter were found</p></div><div><p class="fact"><span data-count="98">98</span>%</p><p>found when the rhythm was AFib itself. Flutter, its close relative, is harder at 88%.</p></div></div>
+    <p class="note" style="margin-top:34px">Public 12-lead recordings, one lead used, none in training. In 5.5% of people it gave no result, which counts as not found.</p>
+  </section>
+  <section class="s g">
+    <div class="head"><h2 class="l">What happens in those 60 seconds</h2><p class="lead">The model has 5.3 million parameters, about 100 times our first one. It still reads a full day of ECG in about a minute on one processor core.</p></div>
+    <ol class="flow"><li><canvas data-flow="raw" aria-hidden="true"></canvas><h3 class="m">A minute goes in</h3><p class="q">One lead, 250 readings a second.</p></li><li><canvas data-flow="beats" aria-hidden="true"></canvas><h3 class="m">It finds the beats</h3><p class="q">A convolutional network marks each heartbeat and its type.</p></li><li><canvas data-flow="space" aria-hidden="true"></canvas><h3 class="m">It compares them</h3><p class="q">A transformer looks across the whole minute at once.</p></li><li><canvas data-flow="prob" aria-hidden="true"></canvas><h3 class="m">It names each second</h3><p class="q">Steady, AFib, another rhythm, or a signal it can’t read.</p></li></ol>
+  </section>
+  <section class="s">
+    <div class="head"><h2 class="l">What it still gets wrong</h2><p class="lead">You should know these before you trust it.</p></div>
+    <ul class="ls"><li><h3 class="m">Very fast heart rates</h3><p>From around 120 beats a minute it can call a clean signal unreadable. We’re working on this one now.</p></li><li><h3 class="m">Early beats from the upper chambers</h3><p>It’s good at early beats from the lower chambers and misses too many from the upper ones, so the app doesn’t count those.</p></li><li><h3 class="m">Our own patch</h3><p>Everything on this page comes from public recordings. Putting the patch next to a reference ECG is the next big test.</p></li></ul>
+  </section>
+  <section class="s k">
+    <div class="head"><h2 class="l">Why we picked AFib</h2></div>
+    <div class="facts"><div><p class="fact"><span data-count="10.5" data-dec="1">10.5</span>M</p><p>US adults live with it, about three times the earlier estimate.</p><a class="note" href={SRC.adults.href}>{SRC.adults.name}</a></div><div><p class="fact">1 in 7</p><p>strokes are caused by it.</p><a class="note" href={SRC.cdc.href}>{SRC.cdc.name}</a></div><div><p class="fact"><span data-count="5">5</span>×</p><p>the risk of ischemic stroke, roughly. That’s the kind caused by a blocked blood vessel.</p><a class="note" href={SRC.cdc.href}>{SRC.cdc.name}</a></div><div><p class="fact"><span data-count="46">46</span>%</p><p>of US counties have no practicing cardiologist.</p><a class="note" href={SRC.counties.href}>{SRC.counties.name}</a></div></div>
+  </section>
+  <Closing title="Tell us what to test next" text="If you work with ECGs, we’d like to hear where you think it breaks." href="/clinicians" link="For clinicians" />
+</Base>

@@ -1,0 +1,11 @@
+---
+interface Props { title: string; text: string; href: string; link: string }
+const { title, text, href, link } = Astro.props;
+---
+<section class="s k close">
+  <h2 class="xl">{title}</h2>
+  <div class="grid">
+    <p class="lead" style="grid-column:1/7">{text}</p>
+    <p class="row" style="grid-column:8/-1"><a class="b" href="/follow">Follow our progress</a><a class="t" href={href}>{link}</a></p>
+  </div>
+</section>

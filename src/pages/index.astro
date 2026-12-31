@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import MiniReport from '../components/MiniReport.astro';
+import { SRC } from '../data/sources';
+---
+<Base page="home" title="Avno: see the AFib you can’t feel" description="A chest patch and app designed to keep a continuous ECG after AFib treatment, so you and your doctor can see whether it has come back.">
+  <section class="hero s">
+    <h1 class="xxl">See the <b>AFib</b><br />you can’t feel</h1>
+    <div class="stage">
+      <canvas id="live" role="img" aria-label="A real ECG moving across the page. The line is thin while the rhythm is steady and turns heavy when AFib begins."></canvas>
+      <img src="/a/hero.webp" width="1900" height="1136" alt="The Avno patch: two soft white discs joined by a slim bridge, with one button and a small light" fetchpriority="high" />
+    </div>
+    <div class="under">
+      <p class="lead">A chest patch and an app that show whether AFib has come back after treatment.</p>
+      <p class="row"><a class="b" href="/follow">Follow our progress</a><a class="t" href="/patch">See the patch</a></p>
+      <p class="now note"><b id="livelabel" class="sm" style="color:var(--ink)">Steady rhythm</b>A real recording, at real speed</p>
+    </div>
+  </section>
+
+  <section class="field" id="field" aria-label="AFib in numbers">
+    <div class="pin">
+      <ol class="steps">
+        <li class="step on"><p class="num">1<small> in </small>3</p><div><h2 class="m">people may develop AFib in their lifetime</h2><p class="q">10.5 million American adults have it today, about three times what doctors used to think.</p><p class="note"><a href={SRC.lifetime.href}>{SRC.lifetime.name}</a>. <a href={SRC.adults.href}>{SRC.adults.name}</a>.</p></div></li>
+        <li class="step"><p class="num">47<small>%</small></p><div><h2 class="m">had an arrhythmia again within a year of ablation</h2><p class="q">Every line is one of the 346 people in the study. All of them had a monitor implanted, so nothing depended on what they felt.</p><p class="note">Average of the study’s three groups, <a href={SRC.ablation.href}>{SRC.ablation.name}</a>.</p></div></li>
+        <li class="step"><p class="num">79<small>%</small></p><div><h2 class="m">of AFib episodes after ablation were never felt</h2><p class="q">Heavy lines are the ones people noticed. Feeling fine tells you very little.</p><p class="note">50 people with implanted monitors, 3.7 silent episodes for each felt one, <a href={SRC.silent.href}>{SRC.silent.name}</a>.</p></div></li>
+        <li class="step"><p class="num">Half</p><div><h2 class="m">of people with AFib are missed by a 24-hour test every three months</h2><p class="q">Four tests cover four days. Here they are in a year.</p><p class="note"><a href={SRC.quarterly.href}>{SRC.quarterly.name}</a>.</p></div></li>
+        <li class="step"><p class="num">365</p><div><h2 class="m">days a year is what Avno is designed to record</h2><p class="q">An episode in July shouldn’t have to wait for an appointment in October.</p><p class="note">Example year. Heavy days had an episode.</p></div></li>
+      </ol>
+      <div class="lines"><canvas aria-hidden="true"></canvas></div>
+      <div class="marks" aria-hidden="true"><p><span>Up to one third</span></p><p><span>Heavy: it came back</span><span>346 people</span></p><p><span>Felt</span><span style="left:21.3%">Not felt</span></p><p><span>January</span><span>December</span></p><p><span>January</span><span>December</span></p></div>
+    </div>
+  </section>
+
+  <section class="s k night">
+    <p class="clock" id="clock" aria-live="off">2:14 AM</p>
+    <canvas id="nightecg" role="img" aria-label="ECG at the chosen time of day"></canvas>
+    <div class="dial"><svg id="ticks" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="time" min="0" max="1439" value="134" aria-label="Time of day" /><span class="hand" id="hand"></span></div>
+    <div class="hours" aria-hidden="true"><span>Midnight</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>Midnight</span></div>
+    <div class="say"><h2 class="l" id="saying" data-still>You slept through this</h2><div><p class="lead" id="saywhat">AFib began at 2:14 AM and lasted 42 minutes. You’d have woken up feeling fine.</p><p class="note" style="margin-top:14px">Drag through the day. An example day, drawn with a real ECG.</p></div></div>
+  </section>
+
+  <section class="ex k" id="ex" aria-labelledby="ex-h"><div class="pin">
+    <canvas id="film" role="img" aria-label="The patch opens layer by layer while the camera moves in on each one, then closes again"></canvas>
+    <script is:inline>document.documentElement.classList.contains('js')&&document.getElementById('film').getContext('webgl2',{antialias:false,depth:false,preserveDrawingBuffer:true,powerPreference:'high-performance'})&&document.documentElement.classList.add('gl')</script>
+    <img class="still" src="/a/film/still.webp" width="1600" height="1000" alt="The patch separated into its six layers" loading="lazy" />
+    <svg id="lead" aria-hidden="true"><g></g></svg>
+    <h2 class="l" id="ex-h" data-still>Six layers in <span>7 millimeters</span></h2>
+    <ol class="lay" id="lay">
+      <li class="tl"><h3>Soft shell</h3><p>One button to mark a moment. The light beside it says the patch is recording.</p></li>
+      <li class="br"><h3>Coin battery</h3><p>Designed for about 20 days. Swap it at the kitchen table.</p></li>
+      <li class="tl"><h3>Flexible circuit</h3><p>Reads the heart 250 times a second and sends it to your phone.</p></li>
+      <li class="tl"><h3>Insulating film</h3><p>Keeps the electronics off your skin.</p></li>
+      <li class="bl"><h3>Skin adhesive</h3><p>Holds while you sleep, stretch and get dressed.</p></li>
+      <li class="br"><h3>Two electrodes</h3><p>The only parts that listen. Soft gel, one under each disc.</p></li>
+    </ol>
+    <ul class="all" id="all" aria-hidden="true"><li>Soft shell</li><li>Coin battery</li><li>Flexible circuit</li><li>Insulating film</li><li>Skin adhesive</li><li>Two electrodes</li></ul>
+    <p class="shut l" id="shut">Closed, it’s as thin as a pencil. <a class="t" href="/patch">See the patch</a></p>
+    <nav class="stack" id="stack" aria-label="Layers of the patch"><button type="button" aria-label="Soft shell"></button><button type="button" aria-label="Coin battery"></button><button type="button" aria-label="Flexible circuit"></button><button type="button" aria-label="Insulating film"></button><button type="button" aria-label="Skin adhesive"></button><button type="button" aria-label="Two electrodes"></button></nav>
+    </div></section>
+
+  <section class="s" style="padding-bottom:0">
+    <div class="head"><h2 class="l">From your chest to your doctor’s desk</h2><p class="lead">What happens to a heartbeat once the patch hears it.</p></div>
+    <div class="three">
+      <a href="/patch"><div class="pic"><img src="/a/torso.webp" alt="The patch on the upper chest of a sculpted figure" loading="lazy" /></div><div class="tx"><h3 class="m">The patch records it</h3><p class="q">Day and night, with nothing implanted and nothing to charge.</p><span class="t">About the patch</span></div></a>
+      <a href="/app"><div class="pic" style="background:#f2f2f2;color:#0a0a0a"><canvas class="ring" data-mode="live" style="width:74%;aspect-ratio:1" role="img" aria-label="The app’s ring, drawing one line for each heartbeat"></canvas></div><div class="tx"><h3 class="m">The app reads it</h3><p class="q">Our own AI names the rhythm for every second and marks where possible AFib starts and stops.</p><span class="t">About the app</span></div></a>
+      <a href="/clinicians"><div class="pic" style="background:#dedede;color:#0a0a0a;place-items:end center"><MiniReport /></div><div class="tx"><h3 class="m">Your doctor sees it</h3><p class="q">One page with the times, the lengths and the ECG behind each episode.</p><span class="t">For clinicians</span></div></a>
+    </div>
+  </section>
+
+  <section class="s g">
+    <div class="head"><h2 class="l">Tested on 93 people our AI had never seen</h2><p><a class="t" href="/science">Read the science</a></p></div>
+    <div class="two"><div class="c"><p class="big"><span data-count="92">92</span><small>%</small></p><p class="m">of all their AFib time was caught</p></div><div class="c"><p class="big"><span data-count="94">94</span><small>%</small></p><p class="m">of the time it said AFib, it was right</p></div></div>
+    <p class="note" style="margin-top:44px">Our newest model on public day-long hospital recordings (<a href={SRC.shdb.href}>{SRC.shdb.name}</a>). Recordings from our own patch come next.</p>
+  </section>
+
+  <Closing title="You shouldn’t need an ER visit to learn your AFib is back" text="We’re building the patch that tells you first." href="/clinicians" link="I’m a clinician" />
+</Base>

@@ -1,0 +1,20 @@
+---
+// Seven days, midnight to midnight. Heavy = AFib, outlined = couldn't be read. Minutes from midnight.
+const days = [
+  ['Mon', [], 'None'],
+  ['Tue', [['u', 134, 42]], '42 min'],
+  ['Wed', [['s', 1110, 60]], 'None'],
+  ['Thu', [['u', 1283, 8]], '8 min'],
+  ['Fri', [], 'None'],
+  ['Sat', [['s', 600, 35]], 'None'],
+  ['Sun', [], 'None'],
+] as const;
+const pc = (m: number) => ((m / 1440) * 100).toFixed(2);
+---
+<div class="wk">
+  {days.map(([d, marks, t]) => (
+    <div><span>{d}</span><i>{marks.map(([k, a, l]) => k === 'u'
+      ? <u style={`left:${pc(a)}%;width:max(3px,${pc(l)}%)`}></u>
+      : <s style={`left:${pc(a)}%;width:${pc(l)}%`}></s>)}</i><span>{t}</span></div>
+  ))}
+</div>

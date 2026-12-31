@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+---
+<Base page="about" title="About | Avno" description="Avno began with one patient who was told to wait and see. Three UC Davis students are building a way to check.">
+  <section class="s" style="padding-top:clamp(28px,4vw,64px)">
+    <h1 class="xl" style="max-width:9em">It started with a patient who was told to wait</h1>
+    <div class="grid" style="margin-top:clamp(40px,6vw,100px);row-gap:26px"><div class="lead story"><p class="up">They found out they had AFib by accident, in the ER for something else. Doctors treated it and sent them home with the usual instruction: wait and see.</p><p class="up">Months later it came back. What wore them down was the time in between, when they had no way to tell whether it was getting worse.</p><p class="up">We’re building what they were missing: a way to check, on the days you feel fine.</p></div></div>
+  </section>
+  <section class="s k">
+    <p class="big" style="white-space:nowrap"><span data-count="24">24</span> h</p>
+    <div class="grid" style="margin-top:44px;row-gap:20px"><h2 class="l" style="grid-column:1/8">The first version took a day</h2><p class="lead" style="grid-column:8/-1">We built it at HackDavis 2026: a working demo in 24 hours. Then the hackathon ended and we kept going.</p></div>
+  </section>
+  <section class="s">
+    <div class="head"><h2 class="l">Three of us, all at UC Davis</h2></div>
+    <ul class="team"><li><h3 class="xl">Pratham Papneja</h3><p><b>Patch hardware</b><br /><span class="q">Electrical Engineering</span></p></li><li><h3 class="xl">Arnav Sharma</h3><p><b>Model and app</b><br /><span class="q">Computer Science</span></p></li><li><h3 class="xl">Varun Choudhary</h3><p><b>Model and app</b><br /><span class="q">Computer Science</span></p></li></ul>
+  </section>
+  <section class="s g">
+    <div class="head"><h2 class="l">12 weeks to a working patch</h2><p class="lead">The software runs today. This is the plan for the hardware.</p></div>
+    <ol class="plan"><li><h3 class="m">Listen</h3><p>Interview 10 people treated for AFib and 2 heart rhythm doctors.</p><span>Weeks 1 to 3</span></li><li><h3 class="m">Build</h3><p>Make the first working patch in the lab.</p><span>Weeks 4 to 6</span></li><li><h3 class="m">Check</h3><p>Record next to a reference ECG and compare the two.</p><span>Weeks 7 to 9</span></li><li><h3 class="m">Show</h3><p>Run the patch and the app together, live.</p><span>Weeks 10 to 12</span></li></ol>
+  </section>
+  <section class="s">
+    <div class="head"><h2 class="l">Three rules we work by</h2></div>
+    <ul class="ls"><li><h3 class="m">Admit it when we’re not sure</h3><p>“Not sure” is one of the app’s seven answers. We’d rather show that than a guess.</p></li><li><h3 class="m">It’s your record</h3><p>You decide who sees it, and you can change your mind.</p></li><li><h3 class="m">Keep it quiet</h3><p>People live with this every day. They don’t need streaks, scores or a buzz every hour.</p></li></ul>
+  </section>
+  <Closing title="Nobody should have to wait and see" text="Follow the build, or help us shape it." href="/clinicians" link="I’m a clinician" />
+</Base>

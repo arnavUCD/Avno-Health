@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import Dimensions from '../components/Dimensions.astro';
+---
+<Base page="patch" title="The patch | Avno" description="A soft 87 millimeter chest patch designed to record a continuous ECG for about 20 days on one coin cell.">
+  <section class="s g" style="padding-top:clamp(28px,4vw,64px);padding-bottom:40px">
+    <h1 class="xl">A heart monitor you can sleep in</h1>
+    <div class="spin" id="spin"><canvas id="spincv" width="1200" height="720" tabindex="0" role="slider" aria-label="Turn the patch" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></canvas></div>
+    <div class="grid" style="align-items:end;row-gap:18px"><p class="lead" style="grid-column:1/8">It sits on the upper chest under a shirt and records a continuous ECG while you work, sleep and climb the stairs.</p><p class="note" style="grid-column:9/-1;text-align:right">Drag to turn it</p></div>
+  </section>
+  <section class="s k" style="padding-block:0"><div class="worn">
+    <div class="wpic"><img src="/a/torso.webp" alt="A sculpted torso made of thin slices, with the white patch on the upper left chest" loading="lazy" data-drift="60" /></div>
+    <div><h2 class="l">It goes here, at a slant</h2><p class="lead" style="margin-top:28px">High on the left side of the chest, the two electrodes sit close to the heart, where its signal is strong. You can put it on yourself in front of a mirror.</p>
+      <ol class="ls one" style="margin-top:48px"><li><h3 class="sm">Peel, press, press the button</h3><p class="q">The light comes on when it’s recording.</p></li><li><h3 class="sm">Feel a flutter? Press again</h3><p class="q">That moment gets marked, so you and your doctor can find it later.</p></li><li><h3 class="sm">Change the battery about every 20 days</h3><p class="q">Everything recorded so far stays on your phone.</p></li></ol></div></div></section>
+  <section class="s">
+    <div class="head"><h2 class="l">87 millimeters, end to end</h2><p class="lead">The battery sits under one disc and the electronics under the other. The bridge between them bends when you do.</p></div>
+    <Dimensions />
+    <dl class="spec"><div><dt>Signal</dt><dd>One lead, 250 readings a second</dd></div><div><dt>Battery</dt><dd>Coin cell, about 20 days</dd></div><div><dt>Connection</dt><dd>Bluetooth to your phone</dd></div><div><dt>Wear</dt><dd>Upper chest, day and night</dd></div></dl>
+    <p class="note" style="margin-top:20px">Design targets for the first patch.</p>
+  </section>
+  <section class="s k">
+    <div class="head"><h2 class="l">Look closer</h2></div>
+    <div class="mac"><figure class="w up"><img src="/a/m-button.webp" alt="Close view of the button and status light" loading="lazy" /><figcaption><b>The button.</b> Press it when something feels off, and the moment is marked.</figcaption></figure><figure class="up"><img src="/a/m-under.webp" alt="The underside with two round electrodes" loading="lazy" /><figcaption><b>The electrodes.</b> One soft gel contact under each disc.</figcaption></figure><figure class="up"><img src="/a/m-board.webp" alt="The circuit board between the layers" loading="lazy" /><figcaption><b>The circuit.</b> Radio, amplifier and chip on one flexible board.</figcaption></figure></div>
+  </section>
+  <section class="s">
+    <div class="head"><h2 class="l">About 20 days on one coin cell</h2><p class="lead">Each block is a day. The last one is the battery swap, and then it starts again.</p></div>
+    <div class="days" id="days" role="img" aria-label="Twenty day marks, then a battery swap"></div>
+  </section>
+  <section class="s g">
+    <div class="head"><h2 class="l">How it compares</h2><p class="lead">Good monitors exist already. After ablation you want one that is continuous, lasts for months and needs no procedure.</p></div>
+    <table><thead><tr><th scope="col">Option</th><th scope="col">Continuous ECG</th><th scope="col">How long you wear it</th><th scope="col">The catch</th></tr></thead><tbody>
+      <tr class="us"><th scope="row">Avno</th><td data-l="Continuous">Yes</td><td data-l="Wear">About 20 days, then swap the battery</td><td data-l="The catch">A quick battery swap</td></tr>
+      <tr><th scope="row">Clinic patch monitor</th><td data-l="Continuous">Yes</td><td data-l="Wear">Up to 14 days</td><td data-l="The catch">Usually a report at the end, not live</td></tr>
+      <tr><th scope="row">Smartwatch</th><td data-l="Continuous">No, pulse checks</td><td data-l="Wear">Every day</td><td data-l="The catch">Can miss episodes</td></tr>
+      <tr><th scope="row">Chest strap</th><td data-l="Continuous">Yes</td><td data-l="Wear">Every day</td><td data-l="The catch">Charging about daily</td></tr>
+      <tr><th scope="row">Implanted monitor</th><td data-l="Continuous">Saves episodes</td><td data-l="Wear">Up to 4.5 years</td><td data-l="The catch">A procedure to place it</td></tr></tbody></table>
+    <p class="note" style="margin-top:26px">Avno’s figures are design targets. Others are typical products, from makers’ published information, December 2026.</p>
+  </section>
+  <Closing title="The first working patch is next" text="We’ll write when it records its first heartbeat." href="/app" link="See the app" />
+</Base>

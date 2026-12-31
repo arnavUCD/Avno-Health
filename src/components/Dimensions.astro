@@ -1,0 +1,24 @@
+---
+// Boxes measured from the renders: [image size], [left, top, right, bottom] of the patch.
+const T = { w: 1600, h: 800, x0: 233, y0: 193, x1: 1367, y1: 608 };
+const S = { w: 1600, h: 622, x0: 143, y0: 270, x1: 1457, y1: 379 };
+const y = T.y1 + 46, x = T.x1 + 46, mid = (T.x0 + T.x1) / 2, sx = S.x1 + 46;
+---
+<div class="dims">
+  <figure style="position:relative">
+    <img src="/a/top.webp" width="1600" height="800" alt="The patch from above, 87 millimeters long and 30 wide" loading="lazy" />
+    <svg viewBox={`0 0 ${T.w} ${T.h}`} aria-hidden="true">
+      <path fill="none" stroke="#0a0a0a" stroke-width="1.5" d={`M${T.x0} ${y}H${T.x1}M${T.x0} ${y - 9}v18M${T.x1} ${y - 9}v18M${x} ${T.y0}V${T.y1}M${x - 9} ${T.y0}h18M${x - 9} ${T.y1}h18`} />
+      <rect x={mid - 75} y={y - 16} width="150" height="32" fill="#fff" />
+      <text x={mid} y={y + 8} class="d">87 mm</text>
+      <text x={x + 22} y={(T.y0 + T.y1) / 2 + 8} class="d" style="text-anchor:start">30 mm</text>
+    </svg>
+  </figure>
+  <figure style="position:relative">
+    <img src="/a/side.webp" width="1600" height="622" alt="The patch from the side, 7 millimeters tall" loading="lazy" />
+    <svg viewBox={`0 0 ${S.w} ${S.h}`} aria-hidden="true">
+      <path fill="none" stroke="#0a0a0a" stroke-width="1.5" d={`M${sx} ${S.y0}V${S.y1}M${sx - 9} ${S.y0}h18M${sx - 9} ${S.y1}h18`} />
+      <text x={sx + 22} y={(S.y0 + S.y1) / 2 + 8} class="d" style="text-anchor:start">7 mm</text>
+    </svg>
+  </figure>
+</div>

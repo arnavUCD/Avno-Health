@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Report from '../components/Report.astro';
+import { SRC } from '../data/sources';
+---
+<Base page="clinicians" title="For clinicians | Avno" description="A one-page weekly rhythm report: AFib burden, every episode, and the ECG strip behind each one.">
+  <section class="s k" style="padding-top:clamp(28px,4vw,64px)">
+    <h1 class="xl" style="max-width:9.5em">Read a patient’s week in a minute</h1>
+    <div class="grid" style="margin-top:36px;row-gap:24px"><p class="lead" style="grid-column:1/8">“I felt something on Tuesday” is hard to act on. Avno is designed to give you the time, the length and the strip.</p><p class="row" style="grid-column:9/-1"><a class="b" href="/follow">Work with us</a></p></div>
+  </section>
+  <section class="s">
+    <div class="head"><h2 class="l">Symptoms are a poor guide after ablation</h2></div>
+    <div class="facts three3" style="margin-top:0"><div><p class="fact"><span data-count="47">47</span>%</p><p>had an atrial tachyarrhythmia again within a year. All 346 people had implanted monitors.</p><a class="note" href={SRC.ablation.href}>{SRC.ablation.name}</a></div><div><p class="fact"><span data-count="79">79</span>%</p><p>of episodes after ablation were silent. Before it, about half were.</p><a class="note" href={SRC.silent.href}>{SRC.silent.name}, 50 people</a></div><div><p class="fact">Half</p><p>of people with AF are missed by quarterly 24-hour Holters.</p><a class="note" href={SRC.quarterly.href}>{SRC.quarterly.name}</a></div></div>
+  </section>
+  <section class="s g"><div class="rep"><Report /><div class="repn"><h2 class="l">Burden at the top, ECG underneath</h2><ul class="ls one" style="margin-top:40px"><li><h3 class="sm">Three numbers first</h3><p class="q">Time in AFib, episodes and the longest one.</p></li><li><h3 class="sm">Then the week</h3><p class="q">Each row is a day. A heavy mark is AFib, drawn to scale.</p></li><li><h3 class="sm">Then the strips</h3><p class="q">Every episode carries its ECG, so you can overrule us.</p></li><li><h3 class="sm">And the gaps</h3><p class="q">Unreadable time is listed on its own. It’s never counted as sinus rhythm.</p></li></ul></div></div>
+    <p class="note" style="margin-top:36px">Report design with example data. Avno is designed to support a doctor’s diagnosis, not to make one.</p></section>
+  <section class="s">
+    <div class="head"><h2 class="l">Where we think it helps</h2></div>
+    <ul class="ls"><li><h3 class="m">After ablation</h3><p>When a patient says they feel great and you’d like to know whether the procedure held.</p></li><li><h3 class="m">Between visits</h3><p>When something happens at 2 AM and the next appointment is in six weeks.</p></li><li><h3 class="m">Far from a clinic</h3><p>In US counties with no cardiologist, seeing the nearest one is an 87-mile round trip on average. A report can make that trip instead.</p></li></ul>
+    <p class="note" style="margin-top:28px"><a href={SRC.counties.href}>{SRC.counties.name}</a>.</p>
+  </section>
+  <section class="s k"><div class="head" style="margin:0"><h2 class="l">We’re looking for cardiologists and heart rhythm specialists</h2><div><p class="lead">Tell us what belongs on that page, and what you’d cross out.</p><p style="margin-top:26px"><a class="b" href="/follow">Work with us</a></p></div></div></section>
+</Base>

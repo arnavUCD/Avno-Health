@@ -1,0 +1,139 @@
+/* Motion and the pieces added after the design round. Everything here is off when someone prefers reduced motion
+   (the .js class is only set when motion is welcome). */
+
+/* ---- page to page: the next page draws up over the last ---- */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.55s}
+::view-transition-old(root){animation:.55s cubic-bezier(.7,0,.2,1) both leave}
+::view-transition-new(root){animation:.55s cubic-bezier(.7,0,.2,1) both arrive;mix-blend-mode:normal}
+@keyframes leave{to{transform:translateY(-12vh);filter:brightness(.6)}}
+@keyframes arrive{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+
+/* ---- smooth scrolling ---- */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:clip}
+
+/* ---- headlines rise line by line ---- */
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .06em .2em;margin:-.12em -.06em -.2em}
+.wd>span{display:inline-block;transform:translateY(118%);transition:transform 1.05s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+.in .wd>span{transform:none}
+.hero h1 b .wd>span{transition:transform 1.05s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+
+/* ---- rules draw themselves, then their text settles ---- */
+.js .ls>li,.js .team>li,.js .facts>div,.js .two .c,.js .plan>li,.js .spec>div{position:relative;border-top-color:transparent}
+.js .ls>li::before,.js .team>li::before,.js .facts>div::before,.js .two .c::before,.js .plan>li::before,.js .spec>div::before{content:"";position:absolute;left:0;right:0;top:calc(var(--rw,1px)*-1);height:var(--rw,1px);background:currentColor;transform:scaleX(0);transform-origin:0 0;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.js .in::before{transform:none!important}
+.plan>li:nth-child(2){--rw:5px}.plan>li:nth-child(3){--rw:12px}.plan>li:nth-child(4){--rw:22px}
+.js .ls>li>*,.js .facts>div>*,.js .plan>li>*,.js .spec>div>*{opacity:0;transform:translateY(18px);transition:opacity .7s .12s,transform .9s cubic-bezier(.16,1,.3,1) .12s}
+.js .in>*{opacity:1!important;transform:none!important}
+.js .up{opacity:0;transform:translateY(36px);transition:opacity .8s,transform 1.1s cubic-bezier(.16,1,.3,1)}
+.js .up.in{opacity:1;transform:none}
+.facts>div:nth-child(2),.plan>li:nth-child(2),.phones>:nth-child(2),.mac>:nth-child(3){transition-delay:.09s}.facts>div:nth-child(3),.plan>li:nth-child(3),.phones>:nth-child(3){transition-delay:.18s}
+
+/* ---- hero ---- */
+.stage canvas{will-change:contents}
+.js .stage img{animation:land 1.5s cubic-bezier(.16,1,.3,1) .25s both;will-change:translate,rotate}
+@keyframes land{from{opacity:0;transform:translateY(90px) scale(.94)}to{opacity:1;transform:none}}
+.js .under>*{animation:settle .9s cubic-bezier(.16,1,.3,1) .7s both}.js .under>:nth-child(2){animation-delay:.8s}.js .under>:nth-child(3){animation-delay:.9s}
+@keyframes settle{from{opacity:0;transform:translateY(16px)}}
+
+/* ---- the statistics ---- */
+.field{height:620vh;position:relative;background:#fff}
+.field .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) 44px;padding:calc(var(--bar) + clamp(16px,2.6vw,44px)) var(--g) 14px}
+.steps{display:grid}
+.step{grid-area:1/1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;visibility:hidden;transition:visibility 0s .45s}
+.step>*{opacity:0;transform:translateY(46px);transition:opacity .4s,transform .75s cubic-bezier(.16,1,.3,1)}
+.step.past>*{transform:translateY(-46px)}
+.step.on{visibility:visible;transition-delay:0s}
+.step.on>*{opacity:1;transform:none;transition-delay:.08s}.step.on>:last-child{transition-delay:.16s}
+.num{grid-column:1/9;font-weight:500;font-size:min(25vw,44svh);line-height:.8;letter-spacing:-.066em;white-space:nowrap;margin-left:-.03em;padding:.06em 0}
+.num small{font-size:.42em;letter-spacing:-.05em;font-weight:400;margin-left:.06em}
+.step>div{grid-column:9/-1;display:grid;gap:12px;padding-bottom:6px}
+.lines{margin-top:clamp(18px,2.4vw,40px);min-height:0;position:relative}.lines canvas{position:absolute;inset:0;width:100%;height:100%}
+.marks{position:relative;font-weight:500;font-size:15px}.marks p{position:absolute;inset:12px 0 auto;opacity:0;transition:opacity .3s}.marks p.on{opacity:1}
+.marks span{position:absolute;left:0}.marks span:nth-child(2):not([style]){left:auto;right:0}
+@media(max-width:800px){.step{align-items:start;align-content:start;row-gap:14px}.step>*,.num{grid-column:1/-1!important}.num{font-size:min(36vw,24svh)}.step>div{gap:8px}}
+@media(max-height:640px){.step .q{font-size:15px}.num{font-size:min(22vw,38svh)}}
+
+/* ---- the night clock is thin when steady and heavy in AFib ---- */
+.clock{transition:font-weight .35s cubic-bezier(.2,.8,.2,1);font-size:clamp(70px,21.6vw,410px)}
+@media(max-width:800px){.clock{font-size:22.6vw}}
+
+/* ---- pieces ---- */
+.wpic{overflow:hidden;height:100%;max-height:1100px}.wpic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;will-change:transform}
+.js .days i:not(:last-child){background-size:100% 0;transition:background-size .8s cubic-bezier(.16,1,.3,1) var(--d)}
+.js .days.in i:not(:last-child){background-size:100% var(--h)}
+#alarms{width:100%;height:clamp(300px,34vw,560px)}
+.alarm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px var(--gap);align-items:end;margin:28px 0 clamp(56px,7vw,110px)}.alarm>:first-child{grid-column:1/5}.alarm>:last-child{grid-column:5/-1}
+@media(max-width:800px){.alarm>*{grid-column:1/-1!important}#alarms{height:520px}}
+.facts.three3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:700px){.facts.three3{grid-template-columns:1fr}}
+.wkph .wk{margin-top:30px;row-gap:8px}
+#join[hidden]{display:none}
+button:disabled{opacity:.5}
+.word span{display:inline-block}
+.b{position:relative;overflow:hidden;isolation:isolate}
+.b::after{content:"";position:absolute;inset:0;background:var(--paper);transform:scaleY(0);transform-origin:0 100%;transition:transform .4s cubic-bezier(.16,1,.3,1);z-index:-1}
+.b:hover{background:var(--ink);color:var(--ink)}.b:hover::after{transform:none}
+.b.o::after{background:var(--ink)}.b.o:hover{background:transparent;color:var(--paper)}
+@media(min-width:961px){.stage{min-height:min(31vw,44svh)}}
+
+/* ---- the patch opens ---- */
+.ex{padding:0;position:relative}
+.gl .ex{height:1150vh}
+.gl .ex .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0a0a0a}
+#film,#lead,.still,.stack,.all,.shut{display:none}
+.gl #film{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}
+#film.on{opacity:1}
+.gl #lead{display:block;position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:difference;pointer-events:none}
+#lead .ln{fill:none;stroke:#fff;stroke-width:1.25;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s cubic-bezier(.5,0,.3,1)}
+#lead .ln.on{stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.3,0,.1,1) .12s}
+#lead .ln.six.on{transition-delay:calc(.1s + var(--d))}
+#lead .dot{fill:none;stroke:#fff;stroke-width:1.5;r:0;opacity:0;transition:r .5s cubic-bezier(.2,.9,.2,1),opacity .3s}
+#lead .dot.on{r:6.500px;opacity:1}
+.gl #ex-h{position:absolute;left:var(--g);top:calc(var(--bar) + clamp(20px,3.4vw,56px));max-width:7em;opacity:0;transform:translateY(-28px);transition:opacity .5s,transform .8s cubic-bezier(.16,1,.3,1)}
+.gl #ex-h.on{opacity:1;transform:none}
+#ex-h span{white-space:nowrap}
+.gl .lay li{position:absolute;width:min(33vw,520px);padding-top:18px;visibility:hidden;transition:visibility 0s .5s}
+.gl .lay li.on{visibility:visible;transition-delay:0s}
+.gl .lay li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#fff;transform:scaleX(0);transform-origin:100% 0;transition:transform .45s cubic-bezier(.5,0,.3,1)}
+.gl .lay li.br::before{transform-origin:0 0}
+.gl .lay li.on::before{transform:none;transition:transform .7s cubic-bezier(.16,1,.3,1) .62s}
+.lay h3{font-weight:500;font-size:clamp(34px,4.6vw,78px);letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.lay p{font-size:clamp(17px,1.35vw,21px);line-height:1.42;color:#c4c4c4;max-width:22em;margin-top:14px;text-wrap:pretty}
+.gl .lay h3{clip-path:inset(-10% -20% 110% 0);transform:translateY(70%);transition:clip-path .4s,transform .5s cubic-bezier(.5,0,.8,.4)}
+.gl .lay .on h3{clip-path:inset(-10% -20% -25% 0);transform:none;transition:clip-path .9s cubic-bezier(.16,1,.3,1) .3s,transform 1s cubic-bezier(.16,1,.3,1) .3s}
+.gl .lay p{opacity:0;transform:translateY(16px);transition:opacity .25s,transform .4s}
+.gl .lay .on p{opacity:1;transform:none;transition:opacity .7s .55s,transform .9s cubic-bezier(.16,1,.3,1) .55s}
+.lay .tl{left:var(--g);top:calc(var(--bar) + clamp(28px,6svh,72px))}
+.lay .br{right:calc(var(--g) + 44px);bottom:clamp(28px,8svh,92px)}
+.lay li:nth-child(2){width:24.5vw}
+.lay .bl{left:var(--g);bottom:clamp(28px,8svh,92px)}
+.gl .all{display:block;position:absolute;inset:0;pointer-events:none}
+.all li{position:absolute;top:-1.500em;font-weight:500;font-size:clamp(19px,1.7vw,27px);letter-spacing:-.03em;line-height:1.2;opacity:0;transition:opacity .3s}
+.all li:nth-child(odd){right:calc(var(--g) + 64px);text-align:right;padding-left:0}.all li:nth-child(even){left:var(--g)}
+.all.on li{opacity:1;transition:opacity .6s .5s}
+.gl .shut{display:block;position:absolute;left:57%;bottom:clamp(28px,7svh,84px);max-width:8.5em;opacity:0;visibility:hidden;transform:translateY(28px);transition:opacity .4s,transform .8s cubic-bezier(.16,1,.3,1),visibility 0s .4s}
+.gl .shut.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.shut .t{font-size:17px;letter-spacing:0;line-height:1.5;display:block;width:max-content;margin-top:18px}
+.gl .stack{display:grid;position:absolute;right:calc(var(--g) - 6px);top:50%;transform:translateY(-50%);mix-blend-mode:difference}
+.stack button{width:40px;height:26px;padding:0 6px;background:none;border:0;cursor:pointer;display:grid;align-items:center;justify-items:end}
+.stack button::before{content:"";width:16px;height:1px;background:#fff;transition:width .5s cubic-bezier(.16,1,.3,1),height .4s}
+.stack button:hover::before{width:28px}.stack button.on::before{width:28px;height:6px}
+/* phones and tall windows: the label sits under the picture */
+.gl .ex.port .lay li{left:var(--g);right:auto;top:auto;bottom:clamp(20px,5svh,60px);width:calc(100% - 2*var(--g) - 44px);height:clamp(150px,22svh,230px)}
+.gl .ex.port .lay li::before{transform-origin:0 0}
+.ex.port .lay h3{font-size:clamp(36px,10.500vw,76px)}
+.ex.port .all{inset:auto var(--g) clamp(20px,5svh,60px);display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap)}
+.ex.port .all li{position:relative;top:auto;left:auto;right:auto;text-align:left;border-top:1px solid #6a6a6a;padding:9px 0 12px;font-size:18px}
+
+.gl .ex.port #ex-h{top:auto;bottom:clamp(20px,5svh,60px);height:clamp(150px,22svh,230px);max-width:none}
+.ex.port .shut{left:var(--g)}
+.ex.port .stack{top:auto;bottom:clamp(20px,5svh,60px);transform:none}
+.ex.port .all.on~.stack{visibility:hidden}
+/* no motion wanted, or no script: a still picture and a plain list */
+html:not(.gl) .ex .pin{padding:var(--pad) var(--g)}
+html:not(.gl) .still{display:block;width:min(100%,1200px);margin:0 auto}
+html:not(.gl) .lay{display:grid;grid-template-columns:repeat(3,1fr);gap:40px var(--gap)}html:not(.gl) .lay li{border-top:1px solid;padding-top:16px}html:not(.gl) .lay h3{font-size:clamp(25px,2.500vw,40px)}
+@media(max-width:800px){html:not(.gl) .lay{grid-template-columns:1fr}}

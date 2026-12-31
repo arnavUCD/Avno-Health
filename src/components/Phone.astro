@@ -1,0 +1,42 @@
+---
+import Week from './Week.astro';
+interface Props { screen: 'live' | 'episode' | 'week' | 'care' }
+const { screen } = Astro.props;
+---
+{screen === 'live' && (
+  <div class="ph" role="img" aria-label="The app showing a live ring of heartbeats, the heart rate and what the model found">
+    <div class="hd"><span>Now</span><span class="q">Patch on</span></div>
+    <canvas class="ring" data-mode="live" style="aspect-ratio:1;margin:26px 0 22px"></canvas>
+    <p class="m" data-say>Sinus rhythm, no AF found</p>
+    <p class="q" data-sub>In the last minute</p>
+    <canvas data-strip="26,32" data-w="2.6" style="height:66px;margin-top:14px"></canvas>
+    <span class="btn">Mark this moment</span>
+  </div>
+)}
+{screen === 'episode' && (
+  <div class="ph k">
+    <div class="hd"><span>Tuesday</span><span class="q">Example</span></div>
+    <p class="m" style="margin-top:34px">Possible AFib, 42 min</p>
+    <p class="q">Began at 2:14 AM</p>
+    <canvas data-strip="27.5,32.5" data-w="3" style="height:140px;margin:22px 0"></canvas>
+    <dl><div><dt class="q">Ended</dt><dd>2:56 AM</dd></div><div><dt class="q">Average heart rate</dt><dd>118</dd></div><div><dt class="q">Signal</dt><dd>Clear</dd></div></dl>
+    <span class="btn">Send to my doctor</span>
+  </div>
+)}
+{screen === 'week' && (
+  <div class="ph wkph">
+    <div class="hd"><span>This week</span><span class="q">Example</span></div>
+    <p style="font-size:62px;letter-spacing:-.06em;line-height:1;font-weight:500;margin-top:34px">50 min</p>
+    <p class="q" style="margin-top:6px">possible AFib, in 2 episodes</p>
+    <Week />
+    <span class="btn">See both episodes</span>
+  </div>
+)}
+{screen === 'care' && (
+  <div class="ph">
+    <div class="hd"><span>Your care team</span><span class="q">Example</span></div>
+    <p class="m" style="margin-top:34px">Who can see your record</p>
+    <dl style="margin-top:28px"><div><dt>Your cardiologist<br /><span class="q">Reports and ECGs</span></dt><dd>On</dd></div><div><dt>Family member<br /><span class="q">Weekly summary only</span></dt><dd>On</dd></div><div><dt>Partner cardiologists<br /><span class="q">When you ask for a review</span></dt><dd class="q" style="font-weight:400">Off</dd></div></dl>
+    <span class="btn">Add a clinician</span>
+  </div>
+)}

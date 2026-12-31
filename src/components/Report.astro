@@ -1,0 +1,17 @@
+---
+import Week from './Week.astro';
+---
+<div class="sheet">
+  <div class="top"><div><b class="logo" style="padding:0">avno</b></div><div style="text-align:right">Weekly rhythm report<br />Example patient, Monday to Sunday</div></div>
+  <div class="nums"><div><b>50 min</b>in AFib, 0.5% of time read</div><div><b>2</b>episodes</div><div><b>42 min</b>longest</div></div>
+  <h3>Seven days, midnight to midnight</h3>
+  <Week />
+  <p class="q">Heavy: AFib. Outlined: signal couldn’t be read, 1 h 35 min in total.</p>
+  <h3>Tuesday, 2:14 AM. Lasted 42 min</h3>
+  <p class="q">Onset, 8 seconds of one lead</p>
+  <canvas data-strip="26,34" data-w="2.6" role="img" aria-label="ECG strip in which a steady rhythm becomes AFib"></canvas>
+  <h3>Thursday, 9:23 PM. Lasted 8 min</h3>
+  <p class="q">During the episode, 8 seconds of one lead</p>
+  <canvas data-strip="44,52" data-w="2.6" role="img" aria-label="ECG strip during AFib"></canvas>
+  <p class="note" style="border-top:1px solid;padding-top:14px;margin-top:20px">Example data. For review by a clinician.</p>
+</div>

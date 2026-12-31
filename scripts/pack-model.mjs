@@ -1,0 +1,20 @@
+// node scripts/pack-model.mjs <render dir> <LTC library .js> : packs the exported model, the area-light table and the tone curve for the page
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+const [, , R, LTC] = process.argv;
+const head = JSON.parse(readFileSync(`${R}/patch.json`));
+const geo = readFileSync(`${R}/patch.bin`);
+const src = readFileSync(LTC, 'utf8');
+const table = (n) => src.match(new RegExp(`const ${n} = \\[([^\\]]+)\\]`))[1].split(',').map((v) => Number(v.replace(/\s/g, '')));
+const f32 = new Float32Array(1), u32 = new Uint32Array(f32.buffer);
+const half = (v) => { f32[0] = v; const x = u32[0], s = (x >>> 16) & 0x8000; let e = ((x >>> 23) & 255) - 112, m = (x >>> 13) & 0x3ff; if (e <= 0) return e < -10 ? s : s | ((m | 0x400) >> (1 - e)); return e >= 31 ? s | 0x7c00 : s | (e << 10) | m; };
+const a = table('LTC_MAT_1'), b = table('LTC_MAT_2');
+if (a.length !== 16384 || b.length !== 16384) throw new Error(`table ${a.length} ${b.length}`);
+const lut = Buffer.from(new Uint16Array([...a, ...b].map(half)).buffer);
+const ramp = JSON.parse(readFileSync(`${R}/ramp.json`)); ramp[0] = 0;
+const curve = Buffer.from(Uint8Array.from(ramp, (v) => Math.round(v * 255)));
+mkdirSync('public/a/model', { recursive: true });
+const out = gzipSync(Buffer.concat([geo, lut, curve]), { level: 9 });
+writeFileSync('public/a/model/patch.bin', out);
+writeFileSync('src/data/model.json', JSON.stringify({ verts: head.verts, wide: head.wide, groups: head.groups, mats: Object.values(head.mats), names: Object.keys(head.mats), geo: geo.length }));
+console.log('packed', out.length);

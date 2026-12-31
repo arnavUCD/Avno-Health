@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+// The public site only shows the form once there is somewhere to send it.
+const open = !import.meta.env.PUBLIC_LIVE || !!import.meta.env.PUBLIC_FORM_ENDPOINT;
+---
+<Base page="follow" title="Follow our progress | Avno" description="Get a short email when the first patch works, when it’s tested, and when the first people wear it.">
+  <section class="s" style="padding-top:clamp(28px,4vw,64px)">
+    <div class="folw"><div><h1 class="xl">Follow our progress</h1><p class="lead" style="margin-top:30px">{open ? 'A short email' : 'We’ll write'} when the first patch works, when we’ve tested it against a reference ECG, and when someone first wears it.</p></div>
+      {open ? <Fragment><form id="join" novalidate><fieldset><legend>I’m a</legend><div class="pick"><label><input type="radio" name="who" id="who-patient" value="patient" checked />Patient</label><label><input type="radio" name="who" id="who-clin" value="clinician" />Clinician</label><label><input type="radio" name="who" id="who-inv" value="investor" />Investor</label><label><input type="radio" name="who" id="who-other" value="other" />Other</label></div></fieldset>
+        <div><label for="f-name">Name</label><input type="text" id="f-name" name="name" autocomplete="name" /></div>
+        <div><label for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" aria-describedby="f-err" /><p class="err" id="f-err" role="alert"></p></div>
+        <div><label for="f-msg" id="f-lab">What would you want it to tell you? <span class="q" style="font-weight:400">Optional</span></label><textarea id="f-msg" name="msg"></textarea></div>
+        <button class="b" type="submit">Keep me posted</button></form>
+      <div id="done" hidden tabindex="-1"><p class="l" id="done-h">The form works.</p><p class="lead" id="done-p" style="margin-top:20px">This is a preview, so nothing was sent. On the live site you’d be on the list now.</p><p style="margin-top:24px"><button class="b o" type="button" id="again">Back to the form</button></p></div></Fragment> : <div><p class="l">Sign-ups open soon.</p><p class="lead" style="margin-top:20px">We’re setting up the mailing list now. Until then, news goes on this site first.</p></div>}</div>
+  </section>
+  <section class="s g">
+    <div class="head"><h2 class="l">Questions people ask</h2></div>
+    <div><details open><summary>Can I buy one?</summary><p>Not yet. The app and the AI run today, and the first working patch is next. Avno isn’t cleared by the FDA or for sale. {open ? 'Leave your email and you’ll hear when that changes.' : 'We’ll say so here when that changes.'}</p></details>
+      <details><summary>Who is it for?</summary><p>People who have already been treated for atrial fibrillation and want to know whether it has come back.</p></details>
+      <details><summary>Will it tell me if I’m having a heart attack?</summary><p>No. Avno reads heart rhythm, and it isn’t an alarm. If you have chest pain, trouble breathing, fainting or signs of a stroke, call 911 or your local emergency number, whatever the app says.</p></details>
+      <details><summary>How is it different from a smartwatch?</summary><p>Most watches check your pulse now and then, and take an ECG when you ask. Avno is designed to record the ECG the whole time, including while you sleep.</p></details>
+      <details><summary>Can it be wrong?</summary><p>Yes. It can miss AFib, and it can flag AFib that isn’t there. The numbers are on the <a href="/science">science page</a>. That’s why every episode comes with its ECG and a doctor makes the diagnosis.</p></details>
+      <details><summary>Who can see my record?</summary><p>You choose. Sharing with your own cardiologist is being designed now, and access will be yours to give and take back.</p></details></div>
+  </section>
+</Base>
